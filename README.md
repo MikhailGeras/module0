@@ -1,10 +1,35 @@
-# Запуск: 
-0. git clone https://github.com/MikhailGeras/module0.git
-1. файл olist_delivery_clean.csv поместить в директорию "data/"
-2. cd module0
-3. uv sync
-4. uv run jupyter lab
-5. В jupyter lab открыть ДЗ0.ipynb и выбрать Run -> Run All Sells
+# Домашние задания по ML
+
+- `ДЗ0.ipynb` — постановка задачи и baseline.
+- `ДЗ1.ipynb` — сравнение KFold, GroupKFold и TimeSeriesSplit для KNN.
+- `ДЗ3.ipynb` — метрики, порог и калибровка.
+
+## Данные для ДЗ0 и ДЗ1
+
+Используется подготовленный файл `olist_delivery_clean.csv`, полученный от наставника в материалах курса. Его нужно поместить в папку `data/` в корне проекта.
+
+## Запуск ДЗ1
+
+Необходимо установить Git и uv.
+
+Клонировать репозиторий, перейти в ветку задания и установить зависимости:
+
+```powershell
+git clone https://github.com/MikhailGeras/module0.git
+cd module0
+git switch hw-01-validation
+uv sync
+```
+
+Создать папку `data/`, если её нет, и поместить туда `olist_delivery_clean.csv`.
+
+Открыть папку проекта в VS Code, затем открыть `ДЗ1.ipynb`. Выбрать ядро Python из окружения `.venv`, перезапустить ядро и выполнить все ячейки сверху вниз.
+
+Также ноутбук можно открыть через JupyterLab:
+
+```powershell
+uv run jupyter lab
+```
 
 ## ДЗ3: метрики, порог и калибровка
 
@@ -16,11 +41,15 @@ HistGradientBoostingClassifier с обычными и сбалансирован
 
 ### Как запустить
 
+Для запуска из этой ветки: `git switch hw-03-metrics`.
+
 1. Получить `olist_delivery_clean.csv` из материалов и положить в `data/`.
 2. Выполнить `uv sync --locked`.
 3. Открыть `ДЗ3.ipynb`, выбрать Python из `.venv` и запустить все ячейки.
 
 ### Результаты
+
+[График калибровки модели A: равномерные и квантильные интервалы](docs/calibration-quantiles.svg).
 
 - ROC-AUC модели A: 0.7235.
 - Average Precision модели A: 0.2125.
